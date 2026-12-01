@@ -1,33 +1,29 @@
-#data = open("day01_input_test.txt").read().strip().split("\n")
-data = open("day01_input.txt").read().strip().split("\n")
+data = open("day01_input_test.txt").read().strip().split("\n")
+#data = open("day01_input.txt").read().strip().split("\n")
 
-counting = {}
-
+# dictionary, which counts each appearance of an id
+count_each_id = {}
 for id in data:
-    if counting.get(id):
-        counting[id] += 1
+    if count_each_id.get(id):
+        count_each_id[id] += 1
     else:
-        counting[id] = 1
+        count_each_id[id] = 1
 
-keys = []
-for key in counting.items():
-    keys.append(key)
+# switches key and value per tuple
+# (key, value) -> (value, key) so the sort()-function can sort by count per id
+kvswapped = []
+for key,value in count_each_id.items():
+    kvswapped.append((value, key))
+kvswapped.sort()
 
-keyswapped = []
-for key, value in keys:
-    keyswapped.append((value, key))
+def prod(some_list: list):
+    product = 1
+    for i in range(len(some_list)):
+        product = product * some_list[i]
+    return product
 
-keyswapped.sort()
+most_common_ids = [int(kvswapped[-1][1]), int(kvswapped[-2][1]), int(kvswapped[-3][1])]
+least_common_ids = [int(kvswapped[0][1]), int(kvswapped[1][1]), int(kvswapped[2][1])]
 
-first = int(keyswapped[-1][1])
-second = int(keyswapped[-2][1])
-third = int(keyswapped[-3][1])
-
-print(keyswapped)
-print(f"{first} x {second} x {third} = {first * second * third}")
-
-ffirst = int(keyswapped[0][1])
-ssecond = int(keyswapped[1][1])
-tthird = int(keyswapped[2][1])
-
-print(f"{ffirst} x {ssecond} x {tthird} = {ffirst * ssecond * tthird}")
+print(f"Day01_1: {prod(most_common_ids)}")
+print(f"Day01_2: {prod(least_common_ids)}")
