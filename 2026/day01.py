@@ -1,5 +1,5 @@
-data = open("day01_input_test.txt").read().strip().split("\n")
-#data = open("day01_input.txt").read().strip().split("\n")
+#data = open("day01_input_test.txt").read().strip().split("\n")
+data = open("day01_input.txt").read().strip().split("\n")
 
 # dictionary, which counts each appearance of an id
 count_each_id = {}
