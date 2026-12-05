@@ -20,6 +20,7 @@ def check_columns(rows: list[str], i: int) -> str | None:
             return None
     return current_color
 
+"""
 def get_likely_color(line: str) -> str:
     all_colours = []
     max = line[0]
@@ -32,6 +33,13 @@ def get_likely_color(line: str) -> str:
     if max == "?":
         max = "v"
     return max
+"""
+
+def any_color(pattern: str) -> str:
+    for i in range(len(pattern)):
+        if pattern[i] != "?":
+            return pattern[i]
+    return "r"
 
 def valid_pattern(partial: list[str]) -> str | None:
     pattern = ""
@@ -50,7 +58,7 @@ def find_pattern(barcode: str) -> str | None:
             return pattern
 
 def replace_q_marks(pattern: str) -> str:
-    color = get_likely_color(pattern)
+    color = any_color(pattern)
     pattern_as_list = list(pattern)
     for i in range(len(pattern)):
         if pattern[i] == "?":
