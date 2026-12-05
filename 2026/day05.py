@@ -30,73 +30,53 @@ def appendition(number: int, appenditure: int) -> int:
 def to_octal(number: int) -> int:
     return int(oct(number)[2:])
 
-display = 0
-possibilities = []
-index_rotation = [
-    "ijk", "ikj",
-    "jik", "jki",
-    "kij", "kji"
-]
-
-def press_button(display: int, button: int) -> int:
+def press_button(value: int, button: int) -> int:
     match button:
         case 0:
-            display = backspace(display)
+            value = backspace(value)
         case 1:
-            display = replace_num(display, 0, 3)
+            value = replace_num(value, 0, 3)
         case 2:
-            display = times(display, 6)
+            value = times(value, 6)
         case 3:
-            display = appendition(display, 7)
+            value = appendition(value, 7)
         case 4: 
-            display = to_octal(display)
+            value = to_octal(value)
         case 5:
-            display = times(display, 8)
+            value = times(value, 8)
         case 6:
-            display = appendition(display, 1)
+            value = appendition(value, 1)
         case 7:
-            display = replace_num(display, 1, 9)
+            value = replace_num(value, 1, 9)
         case 8:
-            display = divide(display, 2)
+            value = divide(value, 2)
         case _:
-            display = display
-    return display
+            value = value
+    return value
 
+def part1() -> list[int]:
+    possible_values = [0]
+    for i in range(3):
+        next_values = []
+        for value in possible_values:
+            for button in range(10):
+                next_value = press_button(value, button)
+                next_values.append(next_value)
+        possible_values = next_values
+    return possible_values
 
-for i in range(0, 10):
-    for j in range(0, 10):
-        for k in range(0, 10):
-            for l in index_rotation:
-                match l[0]:
-                    case "i":
-                        display = press_button(display, i)
-                    case "j":
-                        display = press_button(display, j)
-                    case "k":
-                        display = press_button(display, k)
-                match l[1]:
-                    case "i":
-                        display = press_button(display, i)
-                    case "j":
-                        display = press_button(display, j)
-                    case "k":
-                        display = press_button(display, k)
-                match l[2]:
-                    case "i":
-                        display = press_button(display, i)
-                    case "j":
-                        display = press_button(display, j)
-                    case "k":
-                        display = press_button(display, k)
-                #print(f"Display: {display} using {i}, {j}, {k}")
-                possibilities.append(display)
-                display = 0
+def part2() -> list[int]:
+    reached_numbers = [0]
+    stack = [0]
+    while stack:
+        n = stack.pop()
+        for i in range(10):
+            tmp = press_button(n, i)
 
+            if tmp <= 9999 and tmp not in reached_numbers:
+                reached_numbers.append(tmp)
+                stack.append(tmp)
+    return reached_numbers
 
-print(sum(set(possibilities)))
-#print(backspace(123))
-#print(replace_num(101, 1, 8))
-#print(appendition(3, 3))
-#print(to_octal(123))
-#print(divide(1, 2))
-
+print(f"Day05_Part1: {sum(set(part1()))}")
+print(f"Day05_Part2: {sum(set(part2()))}")
